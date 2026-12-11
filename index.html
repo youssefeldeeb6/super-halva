@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102b25"><title>GeoTrack | مشاركة الموقع</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header class="top"><div class="brand"><span class="pin">⌖</span><div><b>GeoTrack</b><small>نظام مشاركة الموقع الجغرافي</small></div></div><a class="navlink" href="admin.html">لوحة الإدارة</a></header>
+<main class="wrap">
+  <section class="hero"><span class="eyebrow">مشروع جامعي • تحديد الموقع بموافقة المستخدم</span><h1>شارك موقعك<br><em>بأمان ووضوح</em></h1><p>اضغط على الزر للسماح للمتصفح بتحديد موقع جهازك. لن تتم مشاركة الإحداثيات أو حفظها إلا بعد موافقتك.</p></section>
+  <section class="panel">
+    <div class="panel-head"><div><h2>مشاركة الموقع الحالي</h2><p>لأفضل دقة، فعّل خدمات الموقع واستخدم هاتفك خارج المباني إن أمكن.</p></div><span class="status" id="status">في انتظار موافقتك</span></div>
+    <label class="consent"><input type="checkbox" id="consent"><span>أوافق على مشاركة إحداثياتي الجغرافية مع مسؤول المشروع وحفظها في لوحة الإدارة لهذا العرض الجامعي.</span></label>
+    <button id="locate" class="primary">⌖　تحديد موقعي ومشاركته</button>
+    <p class="hint" id="message" role="status">الموقع الدقيق يتطلب إذنًا من المتصفح واتصالًا آمنًا (HTTPS أو localhost).</p>
+    <div class="details" id="details" hidden><div class="metric"><small>خط العرض</small><b id="lat">—</b></div><div class="metric"><small>خط الطول</small><b id="lon">—</b></div><div class="metric"><small>دقة GPS التقريبية</small><b id="accuracy">—</b></div><div class="metric"><small>وقت القراءة</small><b id="time">—</b></div><a id="map" class="maplink" target="_blank" rel="noopener">فتح موقعي على الخريطة ↗</a></div>
+  </section>
+  <section class="note"><b>معلومة مهمة</b><p>دقة الموقع تعتمد على الجهاز وإعداداته وإشارة GPS. قد تكون الدقة أقل داخل المباني أو عند الاعتماد على الشبكات. عنوان IP وحده لا يحدد موقعًا دقيقًا.</p></section>
+</main><footer>GeoTrack © مشروع تعليمي — لا تتم مشاركة الموقع دون إذن صريح.</footer>
+</body></html>
