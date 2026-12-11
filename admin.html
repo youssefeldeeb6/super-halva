@@ -1,6 +1,91 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b25"><title>GeoTrack | لوحة الإدارة</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23102b25'/%3E%3Cpath d='M32 12a16 16 0 0 0-16 16c0 12 16 24 16 24s16-12 16-24a16 16 0 0 0-16-16zm0 23a7 7 0 1 1 0-14 7 7 0 0 1 0 14z' fill='%23d7b477'/%3E%3C/svg%3E"><link rel="stylesheet" href="styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script defer src="admin.js"></script></head><body>
-<header class="top"><div class="brand"><span class="pin">⌖</span><div><b>GeoTrack</b><small>لوحة إدارة المشاركات</small></div></div><a class="navlink" href="index.html">صفحة المشاركة</a></header>
-<main class="wrap admin"><section class="hero"><span class="eyebrow">مسؤول المشروع</span><h1>لوحة <em>التحكم</em></h1><p>تظهر هنا المشاركات التي وافق أصحابها صراحةً على إرسال مواقعهم.</p></section>
-<section class="panel" id="loginBox"><h2>تسجيل دخول المسؤول</h2><p>أنشئ حساب المسؤول في Supabase أولًا، ثم سجّل الدخول هنا.</p><input id="email" type="email" placeholder="البريد الإلكتروني"><input id="password" type="password" placeholder="كلمة المرور"><button id="login" class="primary">تسجيل الدخول</button><p id="loginMsg" class="hint" role="status"></p></section>
-<section class="panel" id="dashboard" hidden><div class="panel-head"><div><h2>المواقع المشاركة</h2><p id="count">—</p></div><button id="refresh" class="secondary">تحديث</button><button id="logout" class="secondary">خروج</button></div><div id="rows" class="records"></div></section>
-</main><footer>الوصول إلى هذه اللوحة محمي بتسجيل دخول المسؤول وسياسات قاعدة البيانات.</footer></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102b25">
+  <title>GeoTrack | لوحة الإدارة</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23102b25'/%3E%3Cpath d='M32 12a16 16 0 0 0-16 16c0 12 16 24 16 24s16-12 16-24a16 16 0 0 0-16-16zm0 23a7 7 0 1 1 0-14 7 7 0 0 1 0 14z' fill='%23d7b477'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="admin.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21s-7-5.7-7-11a7 7 0 1 1 14 0c0 5.3-7 11-7 11z"/>
+          <circle cx="12" cy="10" r="2.6"/>
+        </svg>
+      </span>
+      <div>
+        <b>GeoTrack</b>
+        <small>لوحة إدارة المشاركات</small>
+      </div>
+    </a>
+    <a class="navlink" href="index.html">صفحة المشاركة</a>
+  </header>
+
+  <main class="wrap admin">
+    <section class="hero">
+      <span class="eyebrow">مسؤول المشروع • وصول محمي</span>
+      <h1>لوحة <em>التحكم</em></h1>
+      <p>تظهر هنا المشاركات التي وافق أصحابها على مشاركة مواقعهم عبر إذن المتصفح.</p>
+    </section>
+
+    <section class="panel panel-accent login-panel" id="loginBox">
+      <h2>تسجيل دخول المسؤول</h2>
+      <p>سجّل الدخول بحساب المسؤول المُعدّ في Supabase لعرض المشاركات المسجلة.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="email">البريد الإلكتروني</label>
+          <input id="email" type="email" autocomplete="email" placeholder="admin@example.com" required>
+        </div>
+        <div class="field">
+          <label for="password">كلمة المرور</label>
+          <input id="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+        </div>
+        <button id="login" class="primary" type="submit">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>تسجيل الدخول</span>
+        </button>
+      </form>
+      <p id="loginMsg" class="hint" role="status"></p>
+    </section>
+
+    <section class="panel panel-accent" id="dashboard" hidden>
+      <div class="panel-head">
+        <div>
+          <h2>المواقع المشاركة</h2>
+          <p id="count">—</p>
+        </div>
+        <div class="admin-actions">
+          <button id="refresh" class="secondary" type="button">تحديث</button>
+          <button id="logout" class="secondary" type="button">تسجيل الخروج</button>
+        </div>
+      </div>
+
+      <div class="stats-row" id="statsRow">
+        <div class="stat-card">
+          <small>إجمالي المعروض</small>
+          <b id="statTotal">—</b>
+        </div>
+        <div class="stat-card">
+          <small>متوسط الدقة</small>
+          <b id="statAvgAcc">—</b>
+        </div>
+        <div class="stat-card">
+          <small>أحدث مشاركة</small>
+          <b id="statLatest">—</b>
+        </div>
+      </div>
+
+      <div id="rows" class="records"></div>
+    </section>
+  </main>
+
+  <footer>الوصول إلى هذه اللوحة محمي بتسجيل دخول المسؤول وسياسات أمان قاعدة البيانات (RLS).</footer>
+</body>
+</html>

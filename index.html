@@ -1,24 +1,111 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#102b25"><title>GeoTrack | مشاركة الموقع</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102b25">
+  <title>GeoTrack | مشاركة الموقع</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23102b25'/%3E%3Cpath d='M32 12a16 16 0 0 0-16 16c0 12 16 24 16 24s16-12 16-24a16 16 0 0 0-16-16zm0 23a7 7 0 1 1 0-14 7 7 0 0 1 0 14z' fill='%23d7b477'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="config.js"></script><script defer src="app.js"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
 </head>
 <body>
-<header class="top"><div class="brand"><span class="pin">⌖</span><div><b>GeoTrack</b><small>نظام مشاركة الموقع الجغرافي</small></div></div><a class="navlink" href="admin.html">لوحة الإدارة</a></header>
-<main class="wrap">
-  <section class="hero"><span class="eyebrow">مشروع جامعي • تحديد الموقع بموافقة المستخدم</span><h1>شارك موقعك<br><em>بأمان ووضوح</em></h1><p>اضغط على الزر للسماح للمتصفح بتحديد موقع جهازك. لن تتم مشاركة الإحداثيات أو حفظها إلا بعد موافقتك.</p></section>
-  <section class="panel">
-    <div class="panel-head"><div><h2>مشاركة الموقع الحالي</h2><p>لأفضل دقة، فعّل خدمات الموقع واستخدم هاتفك خارج المباني إن أمكن.</p></div><span class="status" id="status">في انتظار موافقتك</span></div>
-    <label class="consent"><input type="checkbox" id="consent"><span>أوافق على مشاركة إحداثياتي الجغرافية مع مسؤول المشروع وحفظها في لوحة الإدارة لهذا العرض الجامعي.</span></label>
-    <button id="locate" class="primary">⌖　تحديد موقعي ومشاركته</button>
-    <p class="hint" id="message" role="status">الموقع الدقيق يتطلب إذنًا من المتصفح واتصالًا آمنًا (HTTPS أو localhost).</p>
-    <div class="details" id="details" hidden><div class="metric"><small>خط العرض</small><b id="lat">—</b></div><div class="metric"><small>خط الطول</small><b id="lon">—</b></div><div class="metric"><small>دقة GPS التقريبية</small><b id="accuracy">—</b></div><div class="metric"><small>وقت القراءة</small><b id="time">—</b></div><a id="map" class="maplink" target="_blank" rel="noopener">فتح موقعي على الخريطة ↗</a></div>
-  </section>
-  <section class="note"><b>معلومة مهمة</b><p>دقة الموقع تعتمد على الجهاز وإعداداته وإشارة GPS. قد تكون الدقة أقل داخل المباني أو عند الاعتماد على الشبكات. عنوان IP وحده لا يحدد موقعًا دقيقًا.</p></section>
-</main><footer>GeoTrack © مشروع تعليمي — لا تتم مشاركة الموقع دون إذن صريح.</footer>
-</body></html>
+  <header class="top">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21s-7-5.7-7-11a7 7 0 1 1 14 0c0 5.3-7 11-7 11z"/>
+          <circle cx="12" cy="10" r="2.6"/>
+        </svg>
+      </span>
+      <div>
+        <b>GeoTrack</b>
+        <small>نظام مشاركة الموقع الجغرافي</small>
+      </div>
+    </a>
+    <a class="navlink" href="admin.html">لوحة الإدارة</a>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">مشروع جامعي • تحديد الموقع بإذن المتصفح</span>
+      <h1>شارك موقعك<br><em>بضغطة واحدة وبوضوح</em></h1>
+      <p>عند الضغط على الزر سيطلب منك المتصفح أو الجهاز السماح بالوصول إلى الموقع. لا تُرسل أي إحداثيات إلا بعد موافقتك في نافذة الإذن.</p>
+    </section>
+
+    <section class="panel panel-accent">
+      <div class="panel-head">
+        <div>
+          <h2>مشاركة الموقع الحالي</h2>
+          <p>لأفضل دقة، فعّل خدمات الموقع (GPS) واستخدم جهازك في مكان مفتوح إن أمكن.</p>
+        </div>
+        <span class="status" id="status" data-state="idle">جاهز لتحديد الموقع</span>
+      </div>
+
+      <button id="locate" class="primary" type="button">
+        <span class="spinner" aria-hidden="true"></span>
+        <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>
+          <circle cx="12" cy="12" r="7"/>
+        </svg>
+        <span id="locateLabel">تحديد موقعي ومشاركته</span>
+      </button>
+
+      <div class="consent-inline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <span>بالضغط على الزر، سيطلب جهازك إذن الموقع مباشرةً، وعند السماح تُحفظ الإحداثيات في لوحة الإدارة الخاصة بالمشروع.</span>
+      </div>
+
+      <p class="hint" id="message" role="status">يتطلب تحديد الموقع الدقيق السماح من المتصفح واتصالًا آمنًا (HTTPS أو localhost).</p>
+
+      <div class="details" id="details" hidden>
+        <div class="metrics-grid">
+          <div class="metric">
+            <small>خط العرض (Latitude)</small>
+            <b id="lat">—</b>
+          </div>
+          <div class="metric">
+            <small>خط الطول (Longitude)</small>
+            <b id="lon">—</b>
+          </div>
+          <div class="metric">
+            <small>دقة GPS التقريبية</small>
+            <b id="accuracy">—</b>
+          </div>
+          <div class="metric">
+            <small>وقت القراءة</small>
+            <b id="time">—</b>
+          </div>
+        </div>
+
+        <div class="map-frame-wrap">
+          <iframe id="mapFrame" title="معاينة الموقع على الخريطة" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+        <div class="result-actions">
+          <a id="map" class="btn-link maplink" target="_blank" rel="noopener">فتح موقعي على الخريطة ↗</a>
+          <button id="copyCoords" class="ghost-btn" type="button">نسخ الإحداثيات</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="note">
+      <div class="note-item">
+        <b>كيف تُحدد الدقة؟</b>
+        <p>تعتمد الدقة على حساسات الجهاز وإعدادات GPS وقوة الإشارة. داخل المباني قد تعتمد القراءة على شبكات Wi-Fi فتقل الدقة نسبيًا.</p>
+      </div>
+      <div class="note-item">
+        <b>الخصوصية والتحكم</b>
+        <p>يمكنك رفض إذن الموقع من نافذة المتصفح في أي وقت، كما لا يتم الاعتماد على عنوان IP لتحديد عنوان المنزل.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>GeoTrack © مشروع تعليمي — لا تتم مشاركة الموقع إلا بموافقة المستخدم في إذن المتصفح.</footer>
+</body>
+</html>
