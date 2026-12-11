@@ -62,12 +62,14 @@
     }
   });
 
-  button.addEventListener('click', () => {
+  function requestLocation() {
     if (!navigator.geolocation) {
       setStatus('غير مدعوم', 'error');
       setMessage('المتصفح الحالي لا يدعم خدمة تحديد الموقع الجغرافي.', 'error');
       return;
     }
+
+    if (button.disabled) return;
 
     button.disabled = true;
     button.classList.add('loading');
@@ -105,9 +107,12 @@
         setMessage(errors[error.code] || 'حدث خطأ غير متوقع أثناء تحديد الموقع.', 'error');
         button.disabled = false;
         button.classList.remove('loading');
-        locateLabel.textContent = 'تحديد موقعي ومشاركته';
+        locateLabel.textContent = 'إعادة طلب الموقع';
       },
       { enableHighAccuracy: true, timeout: 25000, maximumAge: 0 }
     );
-  });
+  }
+
+  button.addEventListener('click', requestLocation);
+  requestLocation();
 })();

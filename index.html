@@ -31,8 +31,8 @@
   <main class="wrap">
     <section class="hero">
       <span class="eyebrow">مشروع جامعي • تحديد الموقع بإذن المتصفح</span>
-      <h1>شارك موقعك<br><em>بضغطة واحدة وبوضوح</em></h1>
-      <p>عند الضغط على الزر سيطلب منك المتصفح أو الجهاز السماح بالوصول إلى الموقع. لا تُرسل أي إحداثيات إلا بعد موافقتك في نافذة الإذن.</p>
+      <h1>تحديد الموقع<br><em>تلقائيًا وبوضوح</em></h1>
+      <p>عند فتح الصفحة يطلب المتصفح الإذن بالوصول إلى موقعك تلقائيًا. لا تُرسل أي إحداثيات إلا بعد موافقتك في نافذة الإذن.</p>
     </section>
 
     <section class="panel panel-accent">
@@ -41,7 +41,7 @@
           <h2>مشاركة الموقع الحالي</h2>
           <p>لأفضل دقة، فعّل خدمات الموقع (GPS) واستخدم جهازك في مكان مفتوح إن أمكن.</p>
         </div>
-        <span class="status" id="status" data-state="idle">جاهز لتحديد الموقع</span>
+        <span class="status" id="status" data-state="loading">جارٍ طلب الإذن…</span>
       </div>
 
       <button id="locate" class="primary" type="button">
@@ -51,14 +51,14 @@
           <path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>
           <circle cx="12" cy="12" r="7"/>
         </svg>
-        <span id="locateLabel">تحديد موقعي ومشاركته</span>
+        <span id="locateLabel">إعادة طلب الموقع</span>
       </button>
 
       <div class="consent-inline">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
         </svg>
-        <span>بالضغط على الزر، سيطلب جهازك إذن الموقع مباشرةً، وعند السماح تُحفظ الإحداثيات في لوحة الإدارة الخاصة بالمشروع.</span>
+        <span>تطلب هذه الصفحة إذن الموقع تلقائيًا عند الفتح، وعند السماح تُعرض الإحداثيات وتُحفظ في لوحة الإدارة الخاصة بالمشروع.</span>
       </div>
 
       <p class="hint" id="message" role="status">يتطلب تحديد الموقع الدقيق السماح من المتصفح واتصالًا آمنًا (HTTPS أو localhost).</p>
