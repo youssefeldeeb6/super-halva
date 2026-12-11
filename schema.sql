@@ -10,6 +10,11 @@ create table if not exists public.location_shares (
 
 alter table public.location_shares enable row level security;
 
+-- API roles need table privileges in addition to RLS policies.
+grant usage on schema public to anon, authenticated;
+grant insert on table public.location_shares to anon, authenticated;
+grant select on table public.location_shares to authenticated;
+
 -- Anyone can submit a record only through the consent-based page flow.
 -- The table cannot be read publicly; authenticated admin users can read it.
 drop policy if exists "Allow public location submissions" on public.location_shares;
